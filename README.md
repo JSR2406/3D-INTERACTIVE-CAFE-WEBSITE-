@@ -1,20 +1,30 @@
-<div align="center">
-<img width="1200" height="475" alt="GHBanner" src="https://github.com/user-attachments/assets/0aa67016-6eaf-458a-adb2-6e31a0763ed6" />
-</div>
+# Brew & Bean · Interactive 3D Café
 
-# Run and deploy your AI Studio app
+An interactive 3D menu and cart demonstration featuring a café scene, camera transitions, pastry and espresso views, and in-browser ordering interactions.
 
-This contains everything you need to run your app locally.
+`TypeScript` · `React` · `Three.js` · `React Three Fiber` · `Vite` · `GSAP`
 
-View your app in AI Studio: https://ai.studio/apps/38c30a5b-d371-4744-80e4-1a1a7b21e0a6
+## Engineering map
 
-## Run Locally
+| Path | Responsibility |
+| --- | --- |
+| [`src/App.tsx`](src/App.tsx) | Scene, menu, cart and app state |
+| [`src/components`](src/components) | 3D scene objects and camera controller |
+| [`src/index.css`](src/index.css) | Styling and layout |
 
-**Prerequisites:**  Node.js
+## Local development
 
+Install Node.js and npm, then from the repository root:
 
-1. Install dependencies:
-   `npm install`
-2. Set the `GEMINI_API_KEY` in [.env.local](.env.local) to your Gemini API key
-3. Run the app:
-   `npm run dev`
+```bash
+npm ci
+npm run dev
+```
+
+Open the local address printed by the development server. Verify the production bundle with `npm run build`.
+
+[Hosted prototype](https://brew-and-bean-cafe.vercel.app). The cart is a demonstration, not a verified checkout or payment integration. Use `npm run lint` for the configured TypeScript check.
+
+## Contributing
+
+Review the implementation before proposing changes. Keep changes scoped to the UI, state management, or build configuration, include a reproducible example or validation step, and submit a pull request against the default branch. Never commit credentials or real user data.
