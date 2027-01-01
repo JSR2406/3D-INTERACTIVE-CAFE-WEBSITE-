@@ -1,30 +1,21 @@
-# Brew & Bean · Interactive 3D Café
+# Brew & Beam · Interactive 3D Café
 
-An interactive 3D menu and cart demonstration featuring a café scene, camera transitions, pastry and espresso views, and in-browser ordering interactions.
+A static visual café concept with locally rendered 3D objects, day/night atmosphere, sample menu and in-memory demo bag. No real shop locations, inventory, taxes, accounts, orders, payment, customer data, analytics, or AI service are represented. All displayed prices are illustrative. The bag is deliberately lost on reload and is never submitted.
 
-`TypeScript` · `React` · `Three.js` · `React Three Fiber` · `Vite` · `GSAP`
+The optional 3D scene is lazy-loaded only after checking WebGL2 support; reduced-motion or manual static mode and rendering errors use the HTML menu and bag. The scene pauses when hidden, limits DPR/shadows and uses local geometric wall art instead of remote pictures and HDR resources. Remote fonts/noise and unused client-side Gemini secret injection are removed. Native modal menu/cart, labeled keyboard controls, closed-popup focus restoration. Cart uses catalog integer cents, max 9 of each item, max 30 total; no checkout or fake confirmation.
 
-## Engineering map
-
-| Path | Responsibility |
-| --- | --- |
-| [`src/App.tsx`](src/App.tsx) | Scene, menu, cart and app state |
-| [`src/components`](src/components) | 3D scene objects and camera controller |
-| [`src/index.css`](src/index.css) | Styling and layout |
-
-## Local development
-
-Install Node.js and npm, then from the repository root:
-
-```bash
+## Local development (Node 22.6+; tested on Node 24)
+```sh
 npm ci
+npm test
+npm run lint
+npm run build
 npm run dev
 ```
+Do not configure real secrets; the .env.example has no required keys. No deployment is performed by these tests. Existing hosted prototype is not changed or probed by this draft.
 
-Open the local address printed by the development server. Verify the production bundle with `npm run build`.
+## Verification
+Existing locked npm ci succeeded, six offline tests passed (currency/quantity bounds, malformed IDs, mode and probe guards, active-source remote asset/key/fake checkout regression), and TypeScript and Vite production builds passed. Initial JS: 212.90 kB minified; gated optional scene 1,089.26 kB minified, build warning preserved. No real browser/GPU tested here (Chromium executable absent). No provider calls or external ordering.
 
-[Hosted prototype](https://brew-and-bean-cafe.vercel.app). The cart is a demonstration, not a verified checkout or payment integration. Use `npm run lint` for the configured TypeScript check.
-
-## Contributing
-
-Review the implementation before proposing changes. Keep changes scoped to the UI, state management, or build configuration, include a reproducible example or validation step, and submit a pull request against the default branch. Never commit credentials or real user data.
+## Remaining gates
+Actual WebGL/GPU context loss, reduced-motion/browser, mobile/keyboard accessibility, visual comparison and low-end device performance remain to verify before public release. The product isn't a production commerce system.
